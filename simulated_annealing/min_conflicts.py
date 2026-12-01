@@ -118,7 +118,7 @@ def conflicted_courses(assignments, courses):
                 if (ra == rb or courses[a]["instructor_id"] == courses[b]["instructor_id"]
                         or courses[a]["student_cohort"] == courses[b]["student_cohort"]):
                     bad.update((a, b))
-    return list(bad)
+    return sorted(bad)          # sorted: set order changes between runs (hash seed)
 
 
 def min_conflicts(problem, seed=42, patience=500, max_steps=50_000,
